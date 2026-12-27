@@ -7,9 +7,9 @@ endif
 CXX := g++
 ifeq ($(detected_OS),Windows)
     CXX := g++
-    CXXFLAGS := --std=c++20 -O3 -march=native -mtune=native -ffast-math -funroll-loops -flto -Wall
+    CXXFLAGS := --std=c++20 -O3 -march=native -mtune=native -ffast-math -funroll-loops -flto -Wall -Iinclude
 else
-    CXXFLAGS := --std=c++20 -O3 -march=native -mtune=native -ffast-math -funroll-loops -flto -Wall
+    CXXFLAGS := --std=c++20 -O3 -march=native -mtune=native -ffast-math -funroll-loops -flto -Wall -Iinclude
 endif
 
 SRC := main.cpp src/ga.cpp src/utils.cpp src/parser.cpp
