@@ -9,7 +9,7 @@ class Configuration {
 public:
     Configuration() = default;
 
-    int dimension = 10;
+    // int dimension = 10;
     // string representation = "binary";
     int population_size = 100;
     // bool uniform_crossover = false;
@@ -46,7 +46,7 @@ private:
         string mut_prob_rounded = mut_prob_num.substr(0, mut_prob_num.find(".")+2);
 
         return {
-            {"dimension", to_string(dimension)},
+            // {"dimension", to_string(dimension)},
             // {"representation", representation},
             {"population_size", to_string(population_size)},
             // {"uniform_crossover", uniform_crossover ? "true" : "false"},

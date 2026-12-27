@@ -8,16 +8,16 @@
 
 using std::cout; using std::string;
 
-void determine_crossover_method(Configuration& config) {
-    if (!(config.uniform_crossover)) {
-        if (config.representation == "binary") {
-            config.crossover_method = "2-point";
-        } else if (config.representation == "real") {
-            config.crossover_method = "whole arithmetic";
-        }
-    }
-    return;
-}
+// void determine_crossover_method(Configuration& config) {
+//     if (!(config.uniform_crossover)) {
+//         if (config.representation == "binary") {
+//             config.crossover_method = "2-point";
+//         } else if (config.representation == "real") {
+//             config.crossover_method = "whole arithmetic";
+//         }
+//     }
+//     return;
+// }
 
 void usage(const char* progname) {
     std::cerr << "Usage: " << progname << " [options] [values]\n"
@@ -51,21 +51,21 @@ int parse_cmd(int argc, char * const argv[], Configuration& config) {
 
     while ((opt = getopt_long(argc, argv, "?n:r:p:u:c:m:g:d", long_options, NULL)) != EOF) {
         switch (opt) {
-            case 'n':
-                config.dimension = atoi(optarg);
-                if (config.dimension <= 0) {
-                    fprintf(stderr, "dimension must be positive!\n");
-                    return 1;
-                }
-                break;
-            case 'r':
-                if (strcmp(optarg, "binary") == 0 || strcmp(optarg, "real") == 0) {
-                    config.representation = optarg;
-                } else {
-                    fprintf(stderr, "Wrong representation! Choose 'binary' or 'real'.\n");
-                    return 1;
-                }
-                break;
+            // case 'n':
+            //     config.dimension = atoi(optarg);
+            //     if (config.dimension <= 0) {
+            //         fprintf(stderr, "dimension must be positive!\n");
+            //         return 1;
+            //     }
+            //     break;
+            // case 'r':
+            //     if (strcmp(optarg, "binary") == 0 || strcmp(optarg, "real") == 0) {
+            //         config.representation = optarg;
+            //     } else {
+            //         fprintf(stderr, "Wrong representation! Choose 'binary' or 'real'.\n");
+            //         return 1;
+            //     }
+            //     break;
             case 'p':
                 config.population_size = atoi(optarg);
                 if (config.population_size <= 0) {
@@ -73,17 +73,17 @@ int parse_cmd(int argc, char * const argv[], Configuration& config) {
                     return 1;
                 }
                 break;
-            case 'u':
-                if (strcmp(optarg, "1") == 0) {
-                    config.uniform_crossover = true;
-                    config.crossover_method = "uniform";
-                } else if (strcmp(optarg, "0") == 0){
-                    config.uniform_crossover = false;
-                } else {
-                    fprintf(stderr, "Wrong value to set uniform crossover!\n");
-                    return 1;
-                }
-                break;
+            // case 'u':
+            //     if (strcmp(optarg, "1") == 0) {
+            //         config.uniform_crossover = true;
+            //         config.crossover_method = "uniform";
+            //     } else if (strcmp(optarg, "0") == 0){
+            //         config.uniform_crossover = false;
+            //     } else {
+            //         fprintf(stderr, "Wrong value to set uniform crossover!\n");
+            //         return 1;
+            //     }
+            //     break;
             case 'c':
                 config.cross_prob = atof(optarg);
                 if (config.cross_prob < 0 || config.cross_prob > 1) {
@@ -113,6 +113,6 @@ int parse_cmd(int argc, char * const argv[], Configuration& config) {
                 return 0;
         }
     }
-    determine_crossover_method(config);
+    // determine_crossover_method(config);
     return 0;
 }
