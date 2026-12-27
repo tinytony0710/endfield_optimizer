@@ -12,7 +12,7 @@ else
     CXXFLAGS := --std=c++20 -O3 -march=native -mtune=native -ffast-math -funroll-loops -flto -Wall
 endif
 
-SRC := main.cpp ga.cpp utils.cpp parser.cpp
+SRC := main.cpp src/ga.cpp src/utils.cpp src/parser.cpp
 TARGET := main
 OBJ := $(SRC:.cpp=.o)
 
